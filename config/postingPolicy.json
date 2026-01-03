@@ -1,0 +1,32 @@
+{
+  "paymentMethodToTxn": {
+
+    "PettyCash": {
+      "trnsType": "CHECK",
+      "sourceAccount": "PettyCash"
+    },
+	
+	"Petty Cash": {
+	  "trnsType": "CHECK",
+	  "sourceAccount": "PettyCash"
+	},
+
+	"AmEx Blue": {
+	  "trnsType": "CREDIT CARD",
+	  "sourceAccount": "AmEx Blue for Biz"
+	},
+
+    "AmEx Blue for Biz": {
+      "trnsType": "CREDIT CARD",
+      "sourceAccount": "AmEx Blue for Biz"
+    },
+
+    "US Bank - NSMI Business": {
+      "trnsType": "CHECK",
+      "sourceAccount": "US Bank - NSMI Business"
+    }
+
+  },
+
+  "memoExpensifyIdPrefix": "| EXP|"
+}

@@ -1,0 +1,16 @@
+{
+  "mode": "allowlist",
+  "allowed": [
+    "General Business",
+    "Mortgagors",
+    "Rentals:Baxter",
+    "Rentals:Prince",
+    "Rentals:Paseo Lucido",
+    "Rentals:Pomerado Unit 123",
+    "Rentals:Pomerado Unit 215"
+  ],
+  "map": {
+    "Rentals:Pomerado Unit 123": "Rentals:Pomerado Unit 123",
+    "Rentals:Paseo Lucido": "Rentals:Paseo Lucido"
+  }
+}

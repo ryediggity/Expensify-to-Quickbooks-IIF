@@ -1,0 +1,1913 @@
+[
+  {
+    "name": "US Bank - NSMI Business",
+    "type": "BANK",
+    "desc": "Primary Checking\\n\\nThis was originally Union Bank but then US Bank bought them around 2023.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "US Bank - Rent Deposits",
+    "type": "BANK",
+    "desc": "Checking account set up to hold renters' deposits without comingling other checking account.\\n\\nThis was originally Union Bank but then US Bank bought them around 2023.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "DELETE",
+    "type": "BANK",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "PettyCash",
+    "type": "BANK",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Accounts Receivable",
+    "type": "AR",
+    "desc": "",
+    "number": "1200",
+    "inactive": ""
+  },
+  {
+    "name": "Flip Properties",
+    "type": "OCASSET",
+    "desc": "Money loaned to flip partners such as Andrew White in 2023 for Via Grimaldi in Del Mar.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Flip Properties:Bayside Walk",
+    "type": "OCASSET",
+    "desc": "Mission Bay apartment conversion with Seth O'Byrne 2025.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Flip Properties:528 Flores de Oro",
+    "type": "OCASSET",
+    "desc": "Rancho Santa Fe property flip with Andrew White 2025.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Flip Properties:2020 Playa Road",
+    "type": "OCASSET",
+    "desc": "\"2020 Playa Road, Carlsbad, CA 92009\\n\\nPartnered with Andrew White\\n\\nPurchased 23sep24.  Expected to sell circa March 2025.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Flip Properties:540 Park Lane Encinitas",
+    "type": "OCASSET",
+    "desc": "\"540 Park Lane, Encinitas 92024.\\n\\nPartnered with Seth O'Byrne and others.\\n\\nPurchased in March 2024, expected to sell by end of 2024.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Flip Properties:13050 Via Grimaldi Del Mar",
+    "type": "OCASSET",
+    "desc": "\"13050 Via Grimaldi, Del Mar, 92014.\\n\\nPartnered with Andrew White.\\n\\nPurchased in March 2023, sold in December 2023.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Cash",
+    "type": "OCASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Inventory Asset",
+    "type": "OCASSET",
+    "desc": "Costs of inventory purchased for resale",
+    "number": "12100",
+    "inactive": ""
+  },
+  {
+    "name": "Net Funding",
+    "type": "OCASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Undeposited Funds",
+    "type": "OCASSET",
+    "desc": "",
+    "number": "1499",
+    "inactive": ""
+  },
+  {
+    "name": "Furniture and Fixtures",
+    "type": "FIXASSET",
+    "desc": "items exceeding $500",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Owned",
+    "type": "FIXASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Owned:Paseo Lucido",
+    "type": "FIXASSET",
+    "desc": "Paseo Lucido",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Owned:Pomerado 123",
+    "type": "FIXASSET",
+    "desc": "Pomerado 123\\n",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Owned:523 East Third Street",
+    "type": "FIXASSET",
+    "desc": "\"523 East Third Street\\nLawton, MI  49065\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Owned:Lafayette",
+    "type": "FIXASSET",
+    "desc": "\"Home at 932 Lafayette NE, 49503.\\n\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Owned:Pomerado 215",
+    "type": "FIXASSET",
+    "desc": "Pomerado 215",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Accumulated Depreciation-YE ADJ",
+    "type": "FIXASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Wendlandt, Eric P\"",
+    "type": "OASSET",
+    "desc": "6699 Avonlea Court mortgage",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Morris, John\"",
+    "type": "OASSET",
+    "desc": "\"Land contract at 146 Gold Ave NW Grand Rapids, MI 49504.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Rubicon Investments",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Bunce",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Bridges",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Campa, Honoria\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Conkin, Carolyn\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Conkin, Chris\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Cooper Mortgage",
+    "type": "OASSET",
+    "desc": "Cooper Mortgage",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Davidson Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Dewitt, Chad\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Dewitt, Scott\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Dockery Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Forbes McKinney",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Forbes McKinney:Forbearance",
+    "type": "OASSET",
+    "desc": "Forbearance granted 7/9/2009\\n",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Gale, Richard\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Hansen Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Huizingh Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Jeffries Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Jessick Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Johnson Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Kohls, Cherie\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Krupp, Michael\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Mundinger Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Rapp",
+    "type": "OASSET",
+    "desc": "Wealthy land contract",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Smith Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Steele Mortgage",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "\"Mortgagors:Stone, Rhonda\"",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Van Setters",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:Waring",
+    "type": "OASSET",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Accounts Payable",
+    "type": "AP",
+    "desc": "",
+    "number": "2000",
+    "inactive": ""
+  },
+  {
+    "name": "Advanta Credit Card",
+    "type": "CCARD",
+    "desc": "0% til 12-16-09 on transfers",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "AmEx Blue for Biz",
+    "type": "CCARD",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lowe's",
+    "type": "CCARD",
+    "desc": "0% until November 2009",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Security Deposits for Renters",
+    "type": "OCLIAB",
+    "desc": "Rent deposits from renters that will be returned at the end of the lease if no damages occur.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Deferred Revenue",
+    "type": "OCLIAB",
+    "desc": "Deferred Revenue",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Escrow",
+    "type": "OCLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Escrow:Escrow for Campa",
+    "type": "OCLIAB",
+    "desc": "Escrow payments received from customers being saved until property taxes or other expenses come due.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Escrow:Escrow for Conkin",
+    "type": "OCLIAB",
+    "desc": "Escrow payments received from customers being saved until property taxes or other expenses come due.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Payoff refunds",
+    "type": "OCLIAB",
+    "desc": "Due back to customer @ payoff",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Payroll Liabilities",
+    "type": "OCLIAB",
+    "desc": "",
+    "number": "2100",
+    "inactive": ""
+  },
+  {
+    "name": "Loans",
+    "type": "LTLIAB",
+    "desc": "Loans to NSMI",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Paseo Lucido Loan",
+    "type": "LTLIAB",
+    "desc": "Paseo Lucido Loan",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Pomerado 123 Loan",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Pomerado 215 HELOC",
+    "type": "LTLIAB",
+    "desc": "$100k HELOC on RB condo under Bob Pomeroy's name",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Mathis HELOC",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Eric P. Wendlandt",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Eric W Loan",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:First National",
+    "type": "LTLIAB",
+    "desc": "Loan against North Avenue\\n",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Ian W Loan",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Jonah loans",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Pomerado 215 Loan",
+    "type": "LTLIAB",
+    "desc": "Homeward Residential mortgage company gave Bob Pomeroy a loan to buy this property with my down payment gift of $40k.  I then bought the property from Bob for the balance of the loan which is $132k.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Loans:Ryan W Loan",
+    "type": "LTLIAB",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Contribution/Distribution",
+    "type": "EQUITY",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Opening Bal Equity",
+    "type": "EQUITY",
+    "desc": "",
+    "number": "3000",
+    "inactive": ""
+  },
+  {
+    "name": "Opening Bal Equity:Petty Cash",
+    "type": "EQUITY",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Opening Bal Equity:Reconciliation Discrepancies",
+    "type": "EQUITY",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Retained Earnings",
+    "type": "EQUITY",
+    "desc": "Retained Earnings",
+    "number": "1110",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income",
+    "type": "INC",
+    "desc": "Fees and Income",
+    "number": "4010",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Rent - M43 Rental",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Attorney Fees",
+    "type": "INC",
+    "desc": "Recouped attorney fees",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Bad Check Charge",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Flip Income",
+    "type": "INC",
+    "desc": "\"Profit portion of house flipping projects.  For example, Via Grimaldi in 2023 make a profit of $40,796.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Late Fees",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Lender Fees",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Mortgage Interest",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Origination Fees",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Prepayment Penalties",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Sale of Property Income",
+    "type": "INC",
+    "desc": "equity realized upon sale of property",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Fees and Income:Undeposited Funds",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Insurance Claims",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Settlement",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Settlement:Cost of Goods sold",
+    "type": "INC",
+    "desc": "Selling homes such as North Ave",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Real Estate Settlement:Earnest Money",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rent",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rent:San Diego Rental Cleaning Fees",
+    "type": "INC",
+    "desc": "Money received from renters for move-out cleaning costs.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rent:San Diego Rental Income",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rent:Lafayette Income",
+    "type": "INC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Uncategorized Income",
+    "type": "INC",
+    "desc": "Income not categorized elsewhere",
+    "number": "49900",
+    "inactive": ""
+  },
+  {
+    "name": "Cost of Goods Sold",
+    "type": "COGS",
+    "desc": "Costs of items purchased and then sold to customers",
+    "number": "50000",
+    "inactive": ""
+  },
+  {
+    "name": "Cost of Goods Sold:Taxes",
+    "type": "COGS",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Cost of Goods Sold:Closing Costs",
+    "type": "COGS",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Cost of Goods Sold:Construction Costs",
+    "type": "COGS",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Cost of Goods Sold:Contract Purchase Price",
+    "type": "COGS",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Marketing",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:pest control",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:acquisition costs",
+    "type": "EXP",
+    "desc": "\"Costs to start a new loan, purchase property, get inspections, etc.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:appliances",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Cable and Streaming",
+    "type": "EXP",
+    "desc": "\"Spectrum, Cox, YouTube TV, Netflix, etc.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Contractor",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Cleaning",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Electric and Gas",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Electrician",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Electronics",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Flooring",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Furniture and Decorations",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:garage",
+    "type": "EXP",
+    "desc": "garage door maintenance and replacement",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:gasoline",
+    "type": "EXP",
+    "desc": "Gas for driving to and from work sites.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:gifts",
+    "type": "EXP",
+    "desc": "Gifts given to renters such as Amazon gift cards or bottles of wine.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:HOA registration fees",
+    "type": "EXP",
+    "desc": "Registration fees for new renters.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:HOA Fees",
+    "type": "EXP",
+    "desc": "monthly and annual HOA fees",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:HVAC",
+    "type": "EXP",
+    "desc": "\"Heating and cooling, air conditioner, etc.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Insurance",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Landscaping",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Maintenance",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Management Fees",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:marketing",
+    "type": "EXP",
+    "desc": "\"websites, vrbo, photos, ads, etc\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Mortgage Interest",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:movers",
+    "type": "EXP",
+    "desc": "\"Moving companies, furniture delivery, etc.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Paint and Painters",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:PayPal",
+    "type": "EXP",
+    "desc": "Fees paid to PayPal.\\n",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Plumbing",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Property Taxes",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Repairs and Handyman",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Supplies",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:taxes & fees (not property tax)",
+    "type": "EXP",
+    "desc": "\"Taxes and fees that are not property taxes.\\n\\nFor example, annual rental unit business tax.\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:trash service",
+    "type": "EXP",
+    "desc": "private trash service for properties not covered by the city",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:tools",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:VRBO",
+    "type": "EXP",
+    "desc": "Fees charged by VRBO.\\n",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Water",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Expenses:Windows and Blinds",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Reconciliation Discrepancies",
+    "type": "EXP",
+    "desc": "Discrepancies between bank statements and company records",
+    "number": "66900",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue",
+    "type": "EXP",
+    "desc": "Selling costs for 88th avenue after the redemption period expired.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue:carpet",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue:closing costs",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue:Indiana Michigan Power",
+    "type": "EXP",
+    "desc": "electric service",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue:paint",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue:Pest Control",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "88th Avenue:Siding",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Automobile Expense",
+    "type": "EXP",
+    "desc": "Automobile Expense",
+    "number": "6110",
+    "inactive": ""
+  },
+  {
+    "name": "Banking Service Charges",
+    "type": "EXP",
+    "desc": "Bank Service Charges",
+    "number": "6120",
+    "inactive": ""
+  },
+  {
+    "name": "Realtor Fees",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Computer Expenses",
+    "type": "EXP",
+    "desc": "hardware and software",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Computer Expenses:Hardware",
+    "type": "EXP",
+    "desc": "Hardware",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Computer Expenses:Software",
+    "type": "EXP",
+    "desc": "Software",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Credit Reports",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Depreciation Expense",
+    "type": "EXP",
+    "desc": "Depreciation Expense",
+    "number": "6150",
+    "inactive": ""
+  },
+  {
+    "name": "Doc Prep",
+    "type": "EXP",
+    "desc": "Doc Prep",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Insurance",
+    "type": "EXP",
+    "desc": "Insurance",
+    "number": "6180",
+    "inactive": ""
+  },
+  {
+    "name": "Interest Paid",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Interest Paid:Jonah Interest",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Interest Paid:loan interest",
+    "type": "EXP",
+    "desc": "paid to investors",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette",
+    "type": "EXP",
+    "desc": "932 Lafayette repairs",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Appliances",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:carpet and flooring",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Consumer's Energy 100039178288",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Consumers Energy 1000 4281 2634",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Consumers Energy 1000 6101 7784",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:DTE Energy 6300 795 0001 7",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Insurance",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Jacob Nijsse 157-44-5588",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Jake credit card",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Maintenance",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:management fees",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Pest Control",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Phone",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Property Taxes",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Trash",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Lafayette:Water and Sewer - C125228711A",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Legal and Professional Fees",
+    "type": "EXP",
+    "desc": "\"Attorney, Accountant...\"",
+    "number": "6270",
+    "inactive": ""
+  },
+  {
+    "name": "Closing Costs",
+    "type": "EXP",
+    "desc": "\"Title, Escrow, recording, etc.\\n\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue",
+    "type": "EXP",
+    "desc": "renovation expenses",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Advertising",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Appliances",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Cabinets",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Carpet",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Carter Lumber",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Closing Costs",
+    "type": "EXP",
+    "desc": "Paid to lender for loan funding",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Consumers Electric 100039178288",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Electricians",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:excavation",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Gasoline",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:HVAC",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Insurance",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Jacob Nijsse 157-44-5588",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Mortgage Escrow",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Mortgage Interest",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Permits",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Pest Control",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Plumbing",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:propane gas",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:property taxes",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Realtor Fees",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Rubbish",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "North Avenue:Siding",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Office Supplies",
+    "type": "EXP",
+    "desc": "Office Supplies",
+    "number": "6550",
+    "inactive": ""
+  },
+  {
+    "name": "Office Supplies:Consumables",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Office Supplies:Electronics",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Office Supplies:Furniture",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Organizational Costs",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Organizational Costs:Applications",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Organizational Costs:Articles of Incorporation",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Organizational Costs:Legal",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Payroll Expenses",
+    "type": "EXP",
+    "desc": "",
+    "number": "6560",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado",
+    "type": "EXP",
+    "desc": "Investment condo.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:city fees",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:Contracting",
+    "type": "EXP",
+    "desc": "\"Paid to contractors for remodel, repair, etc.\\n\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:electric bill",
+    "type": "EXP",
+    "desc": "SDG&E",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:Furniture and Electronics",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:HOA",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:mortgage interest",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:property taxes",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:remodel",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Pomerado:Supplies",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Repairs",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Shipping and Postage",
+    "type": "EXP",
+    "desc": "Postage and Delivery",
+    "number": "6250",
+    "inactive": ""
+  },
+  {
+    "name": "Shipping and Postage:Mail Boxes Etc",
+    "type": "EXP",
+    "desc": "Package Delivery Service",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Shipping and Postage:Overnight Services",
+    "type": "EXP",
+    "desc": "\"FedEx, Airborn, etc...\"",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Shipping and Postage:Stamps",
+    "type": "EXP",
+    "desc": "Stamps",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Shipping and Postage:U.S. Postal Service",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Supplies",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing",
+    "type": "EXP",
+    "desc": "Taxes",
+    "number": "6820",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:Michigan income tax",
+    "type": "EXP",
+    "desc": "Paid to Michigan Department of Treasury.  First time we filed a Michigan income tax return was in TY22 (Greene and Dorff CPA) due to the sale of 721 Neland Avenue.",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:Federal income tax",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:Bonding",
+    "type": "EXP",
+    "desc": "Bonding",
+    "number": "6240",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:CA Income Tax",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:Licenses and Permits",
+    "type": "EXP",
+    "desc": "Licenses",
+    "number": "6230",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:Property Taxes",
+    "type": "EXP",
+    "desc": "Property Taxes",
+    "number": "6850",
+    "inactive": ""
+  },
+  {
+    "name": "Tax & Licensing:State",
+    "type": "EXP",
+    "desc": "State Taxes",
+    "number": "6860",
+    "inactive": ""
+  },
+  {
+    "name": "Training",
+    "type": "EXP",
+    "desc": "Professional Development",
+    "number": "6630",
+    "inactive": ""
+  },
+  {
+    "name": "Training:Books",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Training:Classes",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Travel & Ent",
+    "type": "EXP",
+    "desc": "Travel and Entertainment",
+    "number": "6350",
+    "inactive": ""
+  },
+  {
+    "name": "Travel & Ent:Meals",
+    "type": "EXP",
+    "desc": "Meals",
+    "number": "6370",
+    "inactive": ""
+  },
+  {
+    "name": "Travel & Ent:Parking",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Travel & Ent:Travel",
+    "type": "EXP",
+    "desc": "Travel",
+    "number": "6380",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities",
+    "type": "EXP",
+    "desc": "Utilities",
+    "number": "6390",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities:Fax Service",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities:Gas",
+    "type": "EXP",
+    "desc": "Gas and Electric",
+    "number": "6400",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities:Internet Service",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities:Phone",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities:Trash",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Utilities:Water",
+    "type": "EXP",
+    "desc": "Water",
+    "number": "6410",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Cash for Keys",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Electric - Consumer's Energy",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Electrician",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Gas - DTE Energy",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Insurance",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Jake Nijsse",
+    "type": "EXP",
+    "desc": "Contrator work",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:property taxes",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Roof",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:selling costs",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Title Work",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:trash and waste",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Wealthy:Water - City of GR",
+    "type": "EXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Gain / Loss on Sale",
+    "type": "EXINC",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  },
+  {
+    "name": "Investment Property Losses",
+    "type": "EXEXP",
+    "desc": "",
+    "number": "",
+    "inactive": ""
+  }
+]

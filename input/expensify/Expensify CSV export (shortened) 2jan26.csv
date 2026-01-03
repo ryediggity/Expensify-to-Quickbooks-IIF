@@ -1,0 +1,4 @@
+﻿Date,Merchant,Description,From,To,Category,Category GL,Payroll Code,Tag,Tag GL,Tax,Tax Code,Amount,Currency,Original amount,Original currency,Group amount,Group currency,Type,Receipt URL,Card details,Posted date,Reimbursable
+1/1/2026,TARGET.COM 800-591-3869 MN,,ryan wendlandt,NSMI Workspace,Travel & Ent:Meals,,,,,0,,45.24,$,45.24,$,45.24,$,Card,,X4003,,FALSE
+1/1/2026,TARGET.COM 800-591-3869 MN,,ryan wendlandt,NSMI Workspace,Travel & Ent:Meals,,,,,0,,7.05,$,7.05,$,7.05,$,Card,,X4003,,FALSE
+1/1/2026,GOOGLE *WORKSPACE_GOCC@GOOGLE.COM CA,,ryan wendlandt,NSMI Workspace,Computer Expenses:Software,,,,,0,,11.11,$,11.11,$,11.11,$,Card,,X4003,,FALSE

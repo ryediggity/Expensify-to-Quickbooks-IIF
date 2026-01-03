@@ -1,0 +1,9 @@
+!TRNS	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO
+!SPL	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO	CLASS
+!ENDTRNS
+TRNS	CHECK	01/01/2026	PettyCash	Target	-36.84	Bath towel and soap | EXP|5393457956395773370
+SPL	CHECK	01/01/2026	Investment Property Expenses:Supplies	San Diego Renters	36.84	Bath towel and soap | EXP|5393457956395773370	Rentals:Pomerado Unit 123
+ENDTRNS
+TRNS	CREDIT CARD	12/29/2025	AmEx Blue for Biz	Ring	-99.99	Ring annual subscription
+SPL	CREDIT CARD	12/29/2025	Investment Property Expenses:Electronics	San Diego Renters	99.99	Ring annual subscription	Rentals:Paseo Lucido
+ENDTRNS

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "General Business",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:88th Avenue",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Mortgagors:McKinney Lawsuit",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Baxter",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Lafayette",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:M43",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Myrick",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Neland",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Paseo Lucido",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Pomerado Unit 123",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Pomerado Unit 215",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Prince",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Rentals:Union",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Vitality",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Vitality:1329 Marquette",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Vitality:17164 Bernardo Oaks",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Vitality:2527 East Main",
+    "parent": "",
+    "inactive": ""
+  },
+  {
+    "name": "Vitality:523 East Third",
+    "parent": "",
+    "inactive": ""
+  }
+]

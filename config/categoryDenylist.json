@@ -1,0 +1,16 @@
+{
+  "deny": [
+    "Benefits",
+    "Car",
+    "Equipment",
+    "Fees",
+    "Home Office",
+    "Interest",
+    "Labor",
+    "Materials",
+    "Other",
+    "Taxes",
+    "Travel"
+  ],
+  "message": "This Expensify category exists in Expensify but does not map to any existing QuickBooks account in your Chart of Accounts. Choose an existing QuickBooks category/account instead (or add a mapping)."
+}

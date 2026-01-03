@@ -1,0 +1,128 @@
+
+{
+  "rules": [
+
+    {
+      "_comment": "This field will suggest a mapping but ask the user to verify it first.",
+      "match": { "category": "Advertising" },
+      "qbAccount": "Investment Property Expenses:marketing",
+      "confirmed": false
+    },
+    {
+      "_comment": "This field will suggest a mapping but ask the user to verify it first.",
+      "match": { "category": "Maintenance" },
+      "qbAccount": "Investment Property Expenses:Maintenance",
+      "confirmed": false
+    },
+    {
+      "_comment": "This field will suggest a mapping but ask the user to verify it first.",
+      "match": { "category": "Meals and Entertainment" },
+      "qbAccount": "Travel & Ent:Meals",
+      "confirmed": false
+    },
+    {
+      "_comment": "This field will suggest a mapping but ask the user to verify it first.",
+      "match": { "category": "Professional Services" },
+      "qbAccount": "Legal and Professional Fees",
+      "confirmed": false
+    },
+
+
+    { "match": { "category": "Banking Service Charges" }, "qbAccount": "Banking Service Charges" },
+    { "match": { "category": "Benefits" }, "qbAccount": "Benefits" },
+    { "match": { "category": "Car" }, "qbAccount": "Car" },
+    { "match": { "category": "Closing Costs" }, "qbAccount": "Closing Costs" },
+    { "match": { "category": "Computer Expenses" }, "qbAccount": "Computer Expenses" },
+    { "match": { "category": "Computer Expenses:Hardware" }, "qbAccount": "Computer Expenses:Hardware" },
+    { "match": { "category": "Computer Expenses:Software" }, "qbAccount": "Computer Expenses:Software" },
+    { "match": { "category": "Equipment" }, "qbAccount": "Equipment" },
+    { "match": { "category": "Fees" }, "qbAccount": "Fees" },
+    { "match": { "category": "Home Office" }, "qbAccount": "Home Office" },
+    { "match": { "category": "Insurance" }, "qbAccount": "Insurance" },
+    { "match": { "category": "Interest" }, "qbAccount": "Interest" },
+    { "match": { "category": "Interest Paid" }, "qbAccount": "Interest Paid" },
+    { "match": { "category": "Interest Paid:Jonah Interest" }, "qbAccount": "Interest Paid:Jonah Interest" },
+    { "match": { "category": "Interest Paid:loan interest" }, "qbAccount": "Interest Paid:loan interest" },
+
+    { "match": { "category": "Investment Property Expenses" }, "qbAccount": "Investment Property Expenses" },
+    { "match": { "category": "Investment Property Expenses:acquisition costs" }, "qbAccount": "Investment Property Expenses:acquisition costs" },
+    { "match": { "category": "Investment Property Expenses:appliances" }, "qbAccount": "Investment Property Expenses:appliances" },
+    { "match": { "category": "Investment Property Expenses:Cable and Streaming" }, "qbAccount": "Investment Property Expenses:Cable and Streaming" },
+    { "match": { "category": "Investment Property Expenses:Cleaning" }, "qbAccount": "Investment Property Expenses:Cleaning" },
+    { "match": { "category": "Investment Property Expenses:Contractor" }, "qbAccount": "Investment Property Expenses:Contractor" },
+    { "match": { "category": "Investment Property Expenses:Electric and Gas" }, "qbAccount": "Investment Property Expenses:Electric and Gas" },
+    { "match": { "category": "Investment Property Expenses:Electrician" }, "qbAccount": "Investment Property Expenses:Electrician" },
+    { "match": { "category": "Investment Property Expenses:Electronics" }, "qbAccount": "Investment Property Expenses:Electronics" },
+    { "match": { "category": "Investment Property Expenses:Flooring" }, "qbAccount": "Investment Property Expenses:Flooring" },
+    { "match": { "category": "Investment Property Expenses:Furniture and Decorations" }, "qbAccount": "Investment Property Expenses:Furniture and Decorations" },
+    { "match": { "category": "Investment Property Expenses:garage" }, "qbAccount": "Investment Property Expenses:garage" },
+    { "match": { "category": "Investment Property Expenses:gasoline" }, "qbAccount": "Investment Property Expenses:gasoline" },
+    { "match": { "category": "Investment Property Expenses:gifts" }, "qbAccount": "Investment Property Expenses:gifts" },
+    { "match": { "category": "Investment Property Expenses:HOA Fees" }, "qbAccount": "Investment Property Expenses:HOA Fees" },
+    { "match": { "category": "Investment Property Expenses:HOA registration fees" }, "qbAccount": "Investment Property Expenses:HOA registration fees" },
+    { "match": { "category": "Investment Property Expenses:HVAC" }, "qbAccount": "Investment Property Expenses:HVAC" },
+    { "match": { "category": "Investment Property Expenses:Insurance" }, "qbAccount": "Investment Property Expenses:Insurance" },
+    { "match": { "category": "Investment Property Expenses:Landscaping" }, "qbAccount": "Investment Property Expenses:Landscaping" },
+    { "match": { "category": "Investment Property Expenses:Maintenance" }, "qbAccount": "Investment Property Expenses:Maintenance" },
+    { "match": { "category": "Investment Property Expenses:Management Fees" }, "qbAccount": "Investment Property Expenses:Management Fees" },
+    { "match": { "category": "Investment Property Expenses:marketing" }, "qbAccount": "Investment Property Expenses:marketing" },
+    { "match": { "category": "Investment Property Expenses:Mortgage Interest" }, "qbAccount": "Investment Property Expenses:Mortgage Interest" },
+    { "match": { "category": "Investment Property Expenses:movers" }, "qbAccount": "Investment Property Expenses:movers" },
+    { "match": { "category": "Investment Property Expenses:Paint and Painters" }, "qbAccount": "Investment Property Expenses:Paint and Painters" },
+    { "match": { "category": "Investment Property Expenses:PayPal" }, "qbAccount": "Investment Property Expenses:PayPal" },
+    { "match": { "category": "Investment Property Expenses:pest control" }, "qbAccount": "Investment Property Expenses:pest control" },
+    { "match": { "category": "Investment Property Expenses:Plumbing" }, "qbAccount": "Investment Property Expenses:Plumbing" },
+    { "match": { "category": "Investment Property Expenses:Property Taxes" }, "qbAccount": "Investment Property Expenses:Property Taxes" },
+    { "match": { "category": "Investment Property Expenses:Repairs and Handyman" }, "qbAccount": "Investment Property Expenses:Repairs and Handyman" },
+    { "match": { "category": "Investment Property Expenses:Supplies" }, "qbAccount": "Investment Property Expenses:Supplies" },
+    { "match": { "category": "Investment Property Expenses:taxes & fees (not property tax)" }, "qbAccount": "Investment Property Expenses:taxes & fees (not property tax)" },
+    { "match": { "category": "Investment Property Expenses:tools" }, "qbAccount": "Investment Property Expenses:tools" },
+    { "match": { "category": "Investment Property Expenses:trash service" }, "qbAccount": "Investment Property Expenses:trash service" },
+    { "match": { "category": "Investment Property Expenses:VRBO" }, "qbAccount": "Investment Property Expenses:VRBO" },
+    { "match": { "category": "Investment Property Expenses:Water" }, "qbAccount": "Investment Property Expenses:Water" },
+    { "match": { "category": "Investment Property Expenses:Windows and Blinds" }, "qbAccount": "Investment Property Expenses:Windows and Blinds" },
+
+    { "match": { "category": "Labor" }, "qbAccount": "Labor" },
+    { "match": { "category": "Legal and Professional Fees" }, "qbAccount": "Legal and Professional Fees" },
+
+    { "match": { "category": "Marketing" }, "qbAccount": "Marketing" },
+    { "match": { "category": "Materials" }, "qbAccount": "Materials" },
+
+    { "match": { "category": "Office Supplies" }, "qbAccount": "Office Supplies" },
+    { "match": { "category": "Office Supplies:Consumables" }, "qbAccount": "Office Supplies:Consumables" },
+    { "match": { "category": "Office Supplies:Furniture" }, "qbAccount": "Office Supplies:Furniture" },
+    { "match": { "category": "Other" }, "qbAccount": "Other" },
+
+    { "match": { "category": "Realtor Fees" }, "qbAccount": "Realtor Fees" },
+    { "match": { "category": "Rent" }, "qbAccount": "Rent" },
+
+    { "match": { "category": "Shipping and Postage" }, "qbAccount": "Shipping and Postage" },
+    { "match": { "category": "Shipping and Postage:Overnight Services" }, "qbAccount": "Shipping and Postage:Overnight Services" },
+    { "match": { "category": "Shipping and Postage:Stamps" }, "qbAccount": "Shipping and Postage:Stamps" },
+    { "match": { "category": "Shipping and Postage:U.S. Postal Service" }, "qbAccount": "Shipping and Postage:U.S. Postal Service" },
+
+    { "match": { "category": "Tax & Licensing" }, "qbAccount": "Tax & Licensing" },
+    { "match": { "category": "Tax & Licensing:CA Income Tax" }, "qbAccount": "Tax & Licensing:CA Income Tax" },
+    { "match": { "category": "Tax & Licensing:Federal income tax" }, "qbAccount": "Tax & Licensing:Federal income tax" },
+    { "match": { "category": "Tax & Licensing:Licenses and Permits" }, "qbAccount": "Tax & Licensing:Licenses and Permits" },
+    { "match": { "category": "Tax & Licensing:Michigan income tax" }, "qbAccount": "Tax & Licensing:Michigan income tax" },
+    { "match": { "category": "Tax & Licensing:Property Taxes" }, "qbAccount": "Tax & Licensing:Property Taxes" },
+
+    { "match": { "category": "Taxes" }, "qbAccount": "Taxes" },
+
+    { "match": { "category": "Training" }, "qbAccount": "Training" },
+    { "match": { "category": "Training:Books" }, "qbAccount": "Training:Books" },
+    { "match": { "category": "Training:Classes" }, "qbAccount": "Training:Classes" },
+
+    { "match": { "category": "Travel" }, "qbAccount": "Travel" },
+    { "match": { "category": "Travel & Ent" }, "qbAccount": "Travel & Ent" },
+    { "match": { "category": "Travel & Ent:Meals" }, "qbAccount": "Travel & Ent:Meals" },
+    { "match": { "category": "Travel & Ent:Parking" }, "qbAccount": "Travel & Ent:Parking" },
+    { "match": { "category": "Travel & Ent:Travel" }, "qbAccount": "Travel & Ent:Travel" },
+
+    { "match": { "category": "Utilities" }, "qbAccount": "Utilities" }
+  ],
+  "fallback": {
+    "behavior": "fail"
+  }
+}
