@@ -5,6 +5,53 @@ import { parseCsv } from "./csv.js";
 import { validateRow } from "./validateRow.js";
 import { loadVendorAliasIndex } from "./vendorAliasIndex.js";
 
+// ---- IIF output filename formatting (minimal patch) ----
+
+function getArgValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  if (idx === -1) return null;
+  const val = process.argv[idx + 1];
+  if (!val || val.startsWith("--")) return "";
+  return val;
+}
+
+function slugifyLabel(input) {
+  const raw = (input ?? "").trim().toLowerCase();
+  if (!raw) return "draft";
+  const slug = raw
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  return slug || "draft";
+}
+
+function formatStampPT(date = new Date()) {
+  // Enforce PT explicitly for consistency
+  const dtf = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    year: "2-digit",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+
+  const parts = dtf.formatToParts(date);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+
+  const day = String(parseInt(map.day, 10));      // no leading zero
+  const mon = map.month.toLowerCase();            // jan, feb, ...
+  const yy = map.year;                            // 2-digit year
+  const hh = map.hour.padStart(2, "0");
+  const mm = map.minute.padStart(2, "0");
+
+  // e.g. 3jan26_19.30
+  return `${day}${mon}${yy}_${hh}.${mm}`;
+}
+
+// ---- generator helpers  ----
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
@@ -157,7 +204,12 @@ if (errors.length) {
   process.exit(1);
 }
 
-const outName = `expensify-${timestampLocal()}.iif`;
+// expensify-3jan26_19.30-draft.iif (or -<label>)
+const labelArg = getArgValue("--label"); // optional
+const label = slugifyLabel(labelArg);
+const stamp = formatStampPT(new Date());
+
+const outName = `expensify-${stamp}-${label}.iif`;
 const outPath = path.join(OUT_DIR, outName);
 fs.writeFileSync(outPath, lines.join("\n") + "\n", "utf8");
 
