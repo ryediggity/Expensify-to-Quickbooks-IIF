@@ -94,6 +94,10 @@ const ROOT = process.cwd();
 const INPUT_DIR =
   "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\waiting to be processed";
 
+// Folder where process CSVs are automatically moved to upon successful IIF creation.
+const PROCESSED_DIR =
+  "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\processing complete";
+
 if (!fs.existsSync(INPUT_DIR)) {
   console.error(`Input directory not found:\n${INPUT_DIR}`);
   process.exit(1);
@@ -204,7 +208,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-// expensify-3jan26_19.30-draft.iif (or -<label>)
+// form the output file name with formatted date and optional --label
 const labelArg = getArgValue("--label"); // optional
 const label = slugifyLabel(labelArg);
 const stamp = formatStampPT(new Date());
@@ -213,5 +217,24 @@ const outName = `expensify-${stamp}-${label}.iif`;
 const outPath = path.join(OUT_DIR, outName);
 fs.writeFileSync(outPath, lines.join("\n") + "\n", "utf8");
 
+// Move processed CSVs from INPUT_DIR to PROCESSED_DIR
+await fs.promises.mkdir(PROCESSED_DIR, { recursive: true });
+
+for (const filePath of csvFiles) {
+  const baseName = path.basename(filePath);
+  const toPath = path.join(PROCESSED_DIR, baseName);
+
+  // Overwrite destination if it already exists
+  try {
+    await fs.promises.unlink(toPath);
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
+
+  await fs.promises.rename(filePath, toPath);
+  console.log(`Moved CSV: "${baseName}" → processing complete`);
+}
+
+// exit message
 console.log(`OK: wrote IIF: ${outPath}`);
 process.exit(0);
