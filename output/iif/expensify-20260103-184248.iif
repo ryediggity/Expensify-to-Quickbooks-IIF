@@ -1,0 +1,12 @@
+!TRNS	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO
+!SPL	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO	CLASS
+!ENDTRNS
+TRNS	CREDIT CARD	12/08/2025	AmEx Blue for Biz	Amazon	-107.74	Western Digital 4TB backup hard drive
+SPL	CREDIT CARD	12/08/2025	Computer Expenses:Hardware	General Job	107.74	Western Digital 4TB backup hard drive	General Business
+ENDTRNS
+TRNS	CREDIT CARD	12/06/2025	AmEx Blue for Biz	Amazon	-4.83	scotch tape
+SPL	CREDIT CARD	12/06/2025	Investment Property Expenses:Supplies	General Job	4.83	scotch tape	General Business
+ENDTRNS
+TRNS	CREDIT CARD	12/02/2025	AmEx Blue for Biz	Amazon	-14.22	kitchen counter cleaner
+SPL	CREDIT CARD	12/02/2025	Investment Property Expenses:Supplies	San Diego Renters	14.22	kitchen counter cleaner	Rentals:Pomerado Unit 123
+ENDTRNS
