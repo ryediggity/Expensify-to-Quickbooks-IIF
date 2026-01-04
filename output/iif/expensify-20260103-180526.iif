@@ -1,0 +1,18 @@
+!TRNS	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO
+!SPL	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO	CLASS
+!ENDTRNS
+TRNS	CREDIT CARD	12/29/2025	AmEx Blue for Biz	Amazon	-215.45	Plugable Thunderbolt laptop docking station | EXP|5528096020181033473
+SPL	CREDIT CARD	12/29/2025	Computer Expenses:Hardware	General Job	215.45	Plugable Thunderbolt laptop docking station | EXP|5528096020181033473	General Business
+ENDTRNS
+TRNS	CREDIT CARD	12/17/2025	AmEx Blue for Biz	Amazon	-64.64	USB to HDMI adapter | EXP|5106223653313277575
+SPL	CREDIT CARD	12/17/2025	Computer Expenses:Hardware	General Job	64.64	USB to HDMI adapter | EXP|5106223653313277575	General Business
+ENDTRNS
+TRNS	CREDIT CARD	12/16/2025	AmEx Blue for Biz	Amazon	-26.53	hand soap
+SPL	CREDIT CARD	12/16/2025	Investment Property Expenses:Supplies	San Diego Renters	26.53	hand soap	Rentals:Paseo Lucido
+ENDTRNS
+TRNS	CREDIT CARD	12/16/2025	AmEx Blue for Biz	Amazon	-10.32	shampoo and conditioner set
+SPL	CREDIT CARD	12/16/2025	Investment Property Expenses:Supplies	San Diego Renters	10.32	shampoo and conditioner set	Rentals:Pomerado Unit 123
+ENDTRNS
+TRNS	CREDIT CARD	12/08/2025	AmEx Blue for Biz	Amazon	-36.33	toilet paper
+SPL	CREDIT CARD	12/08/2025	Investment Property Expenses:Supplies	San Diego Renters	36.33	toilet paper	Rentals:Paseo Lucido
+ENDTRNS
