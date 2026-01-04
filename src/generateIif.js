@@ -6,7 +6,6 @@ import { validateRow } from "./validateRow.js";
 import { loadVendorAliasIndex } from "./vendorAliasIndex.js";
 
 // ---- IIF output filename formatting (minimal patch) ----
-
 function getArgValue(flag) {
   const idx = process.argv.indexOf(flag);
   if (idx === -1) return null;
@@ -41,9 +40,9 @@ function formatStampPT(date = new Date()) {
   const parts = dtf.formatToParts(date);
   const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
 
-  const day = String(parseInt(map.day, 10));      // no leading zero
-  const mon = map.month.toLowerCase();            // jan, feb, ...
-  const yy = map.year;                            // 2-digit year
+  const day = String(parseInt(map.day, 10)); // no leading zero
+  const mon = map.month.toLowerCase(); // jan, feb, ...
+  const yy = map.year; // 2-digit year
   const hh = map.hour.padStart(2, "0");
   const mm = map.minute.padStart(2, "0");
 
@@ -59,8 +58,8 @@ function readJson(p) {
 function makeNameSet(list) {
   return new Set(
     (list || [])
-      .map(x => x?.name ?? x?.Name ?? x?.fullName ?? x?.FullName ?? "")
-      .map(s => String(s).trim())
+      .map((x) => x?.name ?? x?.Name ?? x?.fullName ?? x?.FullName ?? "")
+      .map((s) => String(s).trim())
       .filter(Boolean)
   );
 }
@@ -68,8 +67,9 @@ function makeNameSet(list) {
 function toSetFromDenylistJson(raw) {
   let arr = [];
   if (Array.isArray(raw)) arr = raw;
-  else if (raw && typeof raw === "object") arr = Array.isArray(raw.denied) ? raw.denied : Object.keys(raw);
-  return new Set(arr.map(x => String(x).trim()).filter(Boolean));
+  else if (raw && typeof raw === "object")
+    arr = Array.isArray(raw.denied) ? raw.denied : Object.keys(raw);
+  return new Set(arr.map((x) => String(x).trim()).filter(Boolean));
 }
 
 function esc(v) {
@@ -84,8 +84,10 @@ function fmt2(n) {
 
 function timestampLocal() {
   const d = new Date();
-  const pad = n => String(n).padStart(2, "0");
-  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(
+    d.getHours()
+  )}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
 }
 
 const ROOT = process.cwd();
@@ -94,7 +96,7 @@ const ROOT = process.cwd();
 const INPUT_DIR =
   "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\waiting to be processed";
 
-// Folder where process CSVs are automatically moved to upon successful IIF creation.
+// Folder where processed CSVs are automatically moved to upon successful IIF creation.
 const PROCESSED_DIR =
   "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\processing complete";
 
@@ -103,9 +105,10 @@ if (!fs.existsSync(INPUT_DIR)) {
   process.exit(1);
 }
 
-const csvFiles = fs.readdirSync(INPUT_DIR)
-  .filter(f => f.toLowerCase().endsWith(".csv"))
-  .map(f => path.join(INPUT_DIR, f));
+const csvFiles = fs
+  .readdirSync(INPUT_DIR)
+  .filter((f) => f.toLowerCase().endsWith(".csv"))
+  .map((f) => path.join(INPUT_DIR, f));
 
 if (csvFiles.length === 0) {
   console.error(`No CSV files found in:\n${INPUT_DIR}`);
@@ -130,11 +133,15 @@ const refs = {
 const maps = {
   accountMap: readJson(path.join(CONFIG_DIR, "accountMap.json")),
   classMap: readJson(path.join(CONFIG_DIR, "classMap.json")),
-  denylist: toSetFromDenylistJson(readJson(path.join(CONFIG_DIR, "categoryDenylist.json"))),
+  denylist: toSetFromDenylistJson(
+    readJson(path.join(CONFIG_DIR, "categoryDenylist.json"))
+  ),
 };
 
 const policy = readJson(path.join(CONFIG_DIR, "postingPolicy.json"));
-const aliasIndex = loadVendorAliasIndex(path.join(CONFIG_DIR, "vendor_alias_map.csv"));
+const aliasIndex = loadVendorAliasIndex(
+  path.join(CONFIG_DIR, "vendor_alias_map.csv")
+);
 
 // ---- IIF output lines
 const lines = [];
@@ -147,14 +154,29 @@ let rowsSeen = 0;
 let txnsWritten = 0;
 
 for (const file of csvFiles) {
+  const baseName = path.basename(file);
+  console.log(`Now processing: ${baseName}`);
+
   const text = fs.readFileSync(file, "utf8");
   const { headers, records } = parseCsv(text);
 
   // Basic export required headers (Receipt URL column must exist, but can be blank)
-  const requiredHeaders = ["Date", "Merchant", "Description", "Category", "Amount", "Tag", "Receipt URL"];
-  const missingHeaders = requiredHeaders.filter(h => !headers.includes(h));
+  const requiredHeaders = [
+    "Date",
+    "Merchant",
+    "Description",
+    "Category",
+    "Amount",
+    "Tag",
+    "Receipt URL",
+  ];
+  const missingHeaders = requiredHeaders.filter((h) => !headers.includes(h));
   if (missingHeaders.length) {
-    console.error(`\nERROR: ${path.basename(file)} is missing required headers: ${missingHeaders.join(", ")}`);
+    console.error(
+      `\nERROR: ${path.basename(file)} is missing required headers: ${missingHeaders.join(
+        ", "
+      )}`
+    );
     console.error(`Found headers: ${headers.join(" | ")}`);
     process.exit(1);
   }
@@ -164,7 +186,9 @@ for (const file of csvFiles) {
     const rowNum = idx + 2;
 
     const out = validateRow({ row, rowNum, refs, maps, policy, aliasIndex });
-    out.issues.forEach(it => allIssues.push({ file: path.basename(file), ...it }));
+    out.issues.forEach((it) =>
+      allIssues.push({ file: path.basename(file), ...it })
+    );
 
     if (!out.normalized) return;
 
@@ -172,11 +196,28 @@ for (const file of csvFiles) {
 
     // TRNS amount negative, SPL amount positive (enforced in validateRow)
     lines.push(
-      ["TRNS", esc(t.trnsType), esc(t.date), esc(t.sourceAccount), esc(t.vendor), fmt2(t.trnsAmount), esc(t.memo)].join("\t")
+      [
+        "TRNS",
+        esc(t.trnsType),
+        esc(t.date),
+        esc(t.sourceAccount),
+        esc(t.vendor),
+        fmt2(t.trnsAmount),
+        esc(t.memo),
+      ].join("\t")
     );
 
     lines.push(
-      ["SPL", esc(t.trnsType), esc(t.date), esc(t.expenseAccount), esc(t.customerJob), fmt2(t.splAmount), esc(t.memo), esc(t.qbClass)].join("\t")
+      [
+        "SPL",
+        esc(t.trnsType),
+        esc(t.date),
+        esc(t.expenseAccount),
+        esc(t.customerJob),
+        fmt2(t.splAmount),
+        esc(t.memo),
+        esc(t.qbClass),
+      ].join("\t")
     );
 
     lines.push("ENDTRNS");
@@ -184,10 +225,11 @@ for (const file of csvFiles) {
   });
 }
 
-const errors = allIssues.filter(x => x.level === "ERROR");
-const warnings = allIssues.filter(x => x.level === "WARNING");
+const errors = allIssues.filter((x) => x.level === "ERROR");
+const warnings = allIssues.filter((x) => x.level === "WARNING");
 
-console.log(`\nGenerate IIF`);
+console.log(`\ngenerateIIf.js status`);
+console.log(`---------------------`);
 console.log(`Files: ${csvFiles.length}`);
 console.log(`Rows scanned: ${rowsSeen}`);
 console.log(`Transactions written: ${txnsWritten}`);
@@ -196,14 +238,20 @@ console.log(`Errors: ${errors.length}\n`);
 
 if (warnings.length) {
   console.log("Warnings (first 50):");
-  warnings.slice(0, 50).forEach(w => console.log(`  [${w.file} row ${w.rowNum}] ${w.message}`));
-  if (warnings.length > 50) console.log(`  ...and ${warnings.length - 50} more\n`);
+  warnings
+    .slice(0, 50)
+    .forEach((w) => console.log(`  [${w.file} row ${w.rowNum}] ${w.message}`));
+  if (warnings.length > 50)
+    console.log(`  ...and ${warnings.length - 50} more\n`);
 }
 
 if (errors.length) {
   console.log("Errors (first 50):");
-  errors.slice(0, 50).forEach(e => console.log(`  [${e.file} row ${e.rowNum}] ${e.message}`));
-  if (errors.length > 50) console.log(`  ...and ${errors.length - 50} more\n`);
+  errors
+    .slice(0, 50)
+    .forEach((e) => console.log(`  [${e.file} row ${e.rowNum}] ${e.message}`));
+  if (errors.length > 50)
+    console.log(`  ...and ${errors.length - 50} more\n`);
   console.log("STOP: fix errors. No IIF will be generated.");
   process.exit(1);
 }
@@ -220,6 +268,8 @@ fs.writeFileSync(outPath, lines.join("\n") + "\n", "utf8");
 // Move processed CSVs from INPUT_DIR to PROCESSED_DIR
 await fs.promises.mkdir(PROCESSED_DIR, { recursive: true });
 
+const moveFailures = [];
+
 for (const filePath of csvFiles) {
   const baseName = path.basename(filePath);
   const toPath = path.join(PROCESSED_DIR, baseName);
@@ -231,10 +281,26 @@ for (const filePath of csvFiles) {
     if (err.code !== "ENOENT") throw err;
   }
 
-  await fs.promises.rename(filePath, toPath);
-  console.log(`Moved CSV: "${baseName}" → processing complete`);
+  // Attempt move once; if it fails, log and continue
+  try {
+    await fs.promises.rename(filePath, toPath);
+    console.log(`Moved CSV: "${baseName}" → processing complete`);
+} catch (err) {
+  const code = err?.code || "UNKNOWN";
+  moveFailures.push({ baseName, code });
+}
+}
+
+// If any move failures, summarize at end (still exit 0)
+if (moveFailures.length) {
+  console.warn(`\nMove failures (${moveFailures.length}):`);
+  moveFailures.forEach((f) =>
+    console.warn(`  - ${f.baseName} (${f.code})`)
+  );
+  console.warn("NOTE: IIF was generated; move failures require manual cleanup.\n");
 }
 
 // exit message
 console.log(`OK: wrote IIF: ${outPath}`);
 process.exit(0);
+
