@@ -82,6 +82,33 @@ function fmt2(n) {
   return x.toFixed(2);
 }
 
+// ---- Phase 6.5 split helpers ----
+const SPLIT_SRC_CLASS = "Rentals:Split to Rentals";
+const SPLIT_SENTINEL_CLASS = "__SPLIT_TO_RENTALS__";
+const SPLIT_TARGET_CLASSES = [
+  // NOTE: These must match the *exact* class names from classes.json (case + punctuation).
+  "Rentals:Paseo Lucido",
+  "Rentals:Pomerado Unit 123",
+  "Rentals:Pomerado Unit 215",
+];
+
+function splitIntoThirds(totalPositiveDollars) {
+  // Deterministic cent-splitting.
+  // Example: 100.00 -> 33.34,33.33,33.33
+  const totalCents = Math.round(Number(totalPositiveDollars) * 100);
+  if (!Number.isFinite(totalCents)) throw new Error(`Invalid split amount: ${totalPositiveDollars}`);
+  if (totalCents < 0) throw new Error(`Split amount must be positive: ${totalPositiveDollars}`);
+
+  const base = Math.floor(totalCents / 3);
+  let rem = totalCents % 3;
+
+  return SPLIT_TARGET_CLASSES.map(() => {
+    const cents = base + (rem > 0 ? 1 : 0);
+    if (rem > 0) rem -= 1;
+    return cents / 100;
+  });
+}
+
 function timestampLocal() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -137,6 +164,11 @@ const maps = {
     readJson(path.join(CONFIG_DIR, "categoryDenylist.json"))
   ),
 };
+
+// ---- Phase 6.5: Split to Rentals (hard-coded, works for all payment methods) ----
+// Allow the Expensify class "Rentals:Split to Rentals" without editing classMap.json on disk.
+maps.classMap[SPLIT_SRC_CLASS] = SPLIT_SENTINEL_CLASS;
+refs.classesSet.add(SPLIT_SENTINEL_CLASS);
 
 const policy = readJson(path.join(CONFIG_DIR, "postingPolicy.json"));
 const aliasIndex = loadVendorAliasIndex(
@@ -207,18 +239,37 @@ for (const file of csvFiles) {
       ].join("\t")
     );
 
-    lines.push(
-      [
-        "SPL",
-        esc(t.trnsType),
-        esc(t.date),
-        esc(t.expenseAccount),
-        esc(t.customerJob),
-        fmt2(t.splAmount),
-        esc(t.memo),
-        esc(t.qbClass),
-      ].join("\t")
-    );
+    // Phase 6.5: if the class is the split sentinel, write 3 SPL lines instead of 1.
+    if (t.qbClass === SPLIT_SENTINEL_CLASS) {
+      const splitAmts = splitIntoThirds(Number(t.splAmount));
+      for (let i = 0; i < SPLIT_TARGET_CLASSES.length; i++) {
+        lines.push(
+          [
+            "SPL",
+            esc(t.trnsType),
+            esc(t.date),
+            esc(t.expenseAccount),
+            esc(t.customerJob),
+            fmt2(splitAmts[i]),
+            esc(t.memo),
+            esc(SPLIT_TARGET_CLASSES[i]),
+          ].join("\t")
+        );
+      }
+    } else {
+      lines.push(
+        [
+          "SPL",
+          esc(t.trnsType),
+          esc(t.date),
+          esc(t.expenseAccount),
+          esc(t.customerJob),
+          fmt2(t.splAmount),
+          esc(t.memo),
+          esc(t.qbClass),
+        ].join("\t")
+      );
+    }
 
     lines.push("ENDTRNS");
     txnsWritten++;

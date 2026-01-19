@@ -75,6 +75,15 @@ const maps = {
   denylist: toSetFromDenylistJson(readJson(path.join(CONFIG_DIR, "categoryDenylist.json"))),
 };
 
+// ---- Phase 6.5: Split directive class (do NOT add to classMap.json on disk) ----
+// Expensify will send the class as "Rentals:Split to Rentals".
+// Validation previously rejected this because it wasn't in classMap.json.
+// We allow it in-memory by mapping it to a sentinel token and allowing that token as a "known" class.
+const SPLIT_SRC_CLASS = "Rentals:Split to Rentals";
+const SPLIT_SENTINEL_CLASS = "__SPLIT_TO_RENTALS__";
+maps.classMap[SPLIT_SRC_CLASS] = SPLIT_SENTINEL_CLASS;
+refs.classesSet.add(SPLIT_SENTINEL_CLASS);
+
 const policy = readJson(path.join(CONFIG_DIR, "postingPolicy.json"));
 const aliasIndex = loadVendorAliasIndex(path.join(CONFIG_DIR, "vendor_alias_map.csv"));
 

@@ -13,6 +13,18 @@ import { resolveQbAccountForCategory } from "./validateCategoryToAccount.js";
 import { parseTag } from "./parseTag.js";
 import { resolveVendor } from "./vendorResolve.js";
 
+// ---- Phase 6.5: hard-coded split directive class (NOT a real QB class)
+// User selects this as the Expensify Class (via Tag parsing). We normalize it to a
+// sentinel token so validation can pass without polluting classMap.json.
+const SPLIT_SRC_CLASS = "Rentals:Split to Rentals";
+const SPLIT_SENTINEL_CLASS = "__SPLIT_TO_RENTALS__";
+const SPLIT_TARGET_CLASSES = [
+  // NOTE: These must match the *exact* class names from classes.json (case + punctuation).
+  "Rentals:Paseo Lucido",
+  "Rentals:Pomerado Unit 123",
+  "Rentals:Pomerado Unit 215",
+];
+
 export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
   const issues = [];
 
@@ -112,30 +124,47 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
   }
 
   // ---- Class allowlist enforcement (Class from Tag -> classMap -> QB classes)
-	let mappedClass = "";
+  // Special-case Phase 6.5: "Rentals:Split to Rentals" is a directive, not a real QB class.
+  // We normalize it to a sentinel class token so downstream IIF generation can fan it out.
+  let mappedClass = "";
 
-	if (qbClassRaw) {
-	  // 1) Allowlist check
-	  if (!maps.classMap.allowed.includes(qbClassRaw)) {
-		issues.push({
-		  level: "ERROR",
-		  rowNum,
-		  message: `Class "${qbClassRaw}" not allowed (not in classMap.json)`,
-		});
-	  } else {
-		// 2) Mapping (identity or remap)
-		mappedClass = maps.classMap.map?.[qbClassRaw] ?? qbClassRaw;
+  if (qbClassRaw) {
+    if (qbClassRaw === SPLIT_SRC_CLASS) {
+      mappedClass = SPLIT_SENTINEL_CLASS;
 
-		// 3) Final QB existence check
-		if (!refs.classesSet.has(mappedClass)) {
-		  issues.push({
-			level: "ERROR",
-			rowNum,
-			message: `Mapped class "${mappedClass}" not found in QuickBooks classes.json`,
-		  });
-		}
-	  }
-	}
+      // Ensure the *real* target classes exist in QB.
+      for (const c of SPLIT_TARGET_CLASSES) {
+        if (!refs.classesSet.has(c)) {
+          issues.push({
+            level: "ERROR",
+            rowNum,
+            message: `Split-to-rentals target class "${c}" not found in QuickBooks classes.json`,
+          });
+        }
+      }
+    } else {
+      // 1) Allowlist check
+      if (!maps.classMap.allowed.includes(qbClassRaw)) {
+        issues.push({
+          level: "ERROR",
+          rowNum,
+          message: `Class "${qbClassRaw}" not allowed (not in classMap.json)`,
+        });
+      } else {
+        // 2) Mapping (identity or remap)
+        mappedClass = maps.classMap.map?.[qbClassRaw] ?? qbClassRaw;
+
+        // 3) Final QB existence check
+        if (!refs.classesSet.has(mappedClass)) {
+          issues.push({
+            level: "ERROR",
+            rowNum,
+            message: `Mapped class "${mappedClass}" not found in QuickBooks classes.json`,
+          });
+        }
+      }
+    }
+  }
 
   // ---- Category → QuickBooks Account (positional args)
   let expenseAccount = "";

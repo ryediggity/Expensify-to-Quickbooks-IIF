@@ -1,0 +1,23 @@
+!TRNS	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO
+!SPL	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO	CLASS
+!ENDTRNS
+TRNS	CREDIT CARD	02/08/2026	AmEx Blue for Biz	Paddle.net N8N	-10.00	monthly N8N subscription | EXP|4626374823334003953
+SPL	CREDIT CARD	02/08/2026	Computer Expenses:Software	San Diego Renters	3.34	monthly N8N subscription | EXP|4626374823334003953	Rentals:Paseo Lucido
+SPL	CREDIT CARD	02/08/2026	Computer Expenses:Software	San Diego Renters	3.33	monthly N8N subscription | EXP|4626374823334003953	Rentals:Pomerado Unit 123
+SPL	CREDIT CARD	02/08/2026	Computer Expenses:Software	San Diego Renters	3.33	monthly N8N subscription | EXP|4626374823334003953	Rentals:Pomerado Unit 215
+ENDTRNS
+TRNS	CREDIT CARD	02/09/2026	AmEx Blue for Biz	Best Buy	-10.01	Plasma TV | EXP|7339909982942331476
+SPL	CREDIT CARD	02/09/2026	Computer Expenses:Hardware	San Diego Renters	3.34	Plasma TV | EXP|7339909982942331476	Rentals:Paseo Lucido
+SPL	CREDIT CARD	02/09/2026	Computer Expenses:Hardware	San Diego Renters	3.34	Plasma TV | EXP|7339909982942331476	Rentals:Pomerado Unit 123
+SPL	CREDIT CARD	02/09/2026	Computer Expenses:Hardware	San Diego Renters	3.33	Plasma TV | EXP|7339909982942331476	Rentals:Pomerado Unit 215
+ENDTRNS
+TRNS	CREDIT CARD	02/10/2026	AmEx Blue for Biz	Amazon	-10.02	display port adapter | EXP|7339909982942331476
+SPL	CREDIT CARD	02/10/2026	Computer Expenses:Hardware	San Diego Renters	3.34	display port adapter | EXP|7339909982942331476	Rentals:Paseo Lucido
+SPL	CREDIT CARD	02/10/2026	Computer Expenses:Hardware	San Diego Renters	3.34	display port adapter | EXP|7339909982942331476	Rentals:Pomerado Unit 123
+SPL	CREDIT CARD	02/10/2026	Computer Expenses:Hardware	San Diego Renters	3.34	display port adapter | EXP|7339909982942331476	Rentals:Pomerado Unit 215
+ENDTRNS
+TRNS	CHECK	02/20/2026	PettyCash	Target	-5000.00	Bath towel and soap | EXP|5393457956395773370
+SPL	CHECK	02/20/2026	Investment Property Expenses:Supplies	San Diego Renters	1666.67	Bath towel and soap | EXP|5393457956395773370	Rentals:Paseo Lucido
+SPL	CHECK	02/20/2026	Investment Property Expenses:Supplies	San Diego Renters	1666.67	Bath towel and soap | EXP|5393457956395773370	Rentals:Pomerado Unit 123
+SPL	CHECK	02/20/2026	Investment Property Expenses:Supplies	San Diego Renters	1666.66	Bath towel and soap | EXP|5393457956395773370	Rentals:Pomerado Unit 215
+ENDTRNS
