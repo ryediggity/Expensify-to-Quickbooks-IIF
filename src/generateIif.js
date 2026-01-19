@@ -16,13 +16,13 @@ function getArgValue(flag) {
 
 function slugifyLabel(input) {
   const raw = (input ?? "").trim().toLowerCase();
-  if (!raw) return "draft";
+  if (!raw) return "noLabel";
   const slug = raw
     .replace(/\s+/g, "-")
     .replace(/[^a-z0-9-]/g, "")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
-  return slug || "draft";
+  return slug || "noLabel";
 }
 
 function formatStampPT(date = new Date()) {
@@ -301,6 +301,6 @@ if (moveFailures.length) {
 }
 
 // exit message
-console.log(`OK: wrote IIF: ${outPath}`);
+console.log(`\nIIF successfully generated: ${outPath}\n`);
 process.exit(0);
 

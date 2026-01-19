@@ -115,7 +115,7 @@ for (const file of files) {
 const errors = allIssues.filter(x => x.level === "ERROR");
 const warnings = allIssues.filter(x => x.level === "WARNING");
 
-console.log(`\nPhase 5 (validate-only)`);
+console.log(`\nValidating csv file for warnings and errors.  No IIF will be generated until Errors are zero.`);
 console.log(`Files: ${files.length}`);
 console.log(`Rows scanned: ${rowsSeen}`);
 console.log(`Warnings: ${warnings.length}`);
@@ -139,5 +139,5 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log("OK: zero errors. Next step is Phase 5 IIF generation.");
+console.log("\nZero errors found.  To generate IIF run 'npm run generate:iif -- --label myLabelName'.\n");
 process.exit(0);
