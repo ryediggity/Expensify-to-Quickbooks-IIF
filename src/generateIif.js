@@ -115,14 +115,14 @@ if (csvFiles.length === 0) {
   process.exit(1);
 }
 
-const LOG_DIR = path.join(ROOT, "output", "logs");
+const QB_REF_DIR = path.join(ROOT, "src", "QB reference files");
 const OUT_DIR = path.join(ROOT, "output", "iif");
 const CONFIG_DIR = path.join(ROOT, "config");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // ---- Load reference authorities
-const classesJson = readJson(path.join(LOG_DIR, "classes.json"));
-const vendorsJson = readJson(path.join(LOG_DIR, "vendors.json"));
+const classesJson = readJson(path.join(QB_REF_DIR, "classes.json"));
+const vendorsJson = readJson(path.join(QB_REF_DIR, "vendors.json"));
 
 const refs = {
   classesSet: makeNameSet(classesJson),

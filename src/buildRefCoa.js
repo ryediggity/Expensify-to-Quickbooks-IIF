@@ -3,7 +3,7 @@ import path from "path";
 import { parseIif } from "./parseIif.js";
 
 const IN = "G:/My Drive/stuff to work on/biz/Expensify/dictionaries/chart of accounts 2jan26.iif";
-const OUT = path.join("output", "logs", "coa.json");
+const OUT = path.join("src", "QB reference files", "coa.json");
 
 const { rows } = parseIif(IN);
 

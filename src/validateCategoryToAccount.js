@@ -18,7 +18,7 @@ function green(text) {
 import fs from "fs";
 import path from "path";
 
-const COA_PATH = path.join("output", "logs", "coa.json");
+const COA_PATH = path.join("src", "QB reference files", "coa.json");
 const MAP_PATH = path.join("config", "accountMap.json");
 const DENY_PATH = path.join("config", "categoryDenylist.json");
 
