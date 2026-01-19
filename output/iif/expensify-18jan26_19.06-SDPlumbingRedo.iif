@@ -1,0 +1,20 @@
+;-----------------------------------------------------------------------------
+;
+;*** YOUR IIF FILE COULDN'T BE IMPORTED ***   
+;
+;Some of your records have errors.
+;
+;1. Search for the errors by typing "[ERROR]" to see only the failed records.
+;
+;2. Fix the errors and try to import the file again
+;
+;-----------------------------------------------------------------------------
+;
+;
+!TRNS	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO	
+!SPL	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	MEMO	CLASS	
+!ENDTRNS
+; [ERROR] [San Diego's Finest Plumbing] The Payee does not exist in Quickbooks [11180] 
+TRNS	CREDIT CARD	01/05/2026	AmEx Blue for Biz	San Diego's Finest Plumbing	-577.52	replace water pressure regulator | EXP|8479232992262404100	
+SPL	CREDIT CARD	01/05/2026	Investment Property Expenses:Plumbing	San Diego Renters	577.52	replace water pressure regulator | EXP|8479232992262404100	Rentals:Paseo Lucido	
+ENDTRNS
