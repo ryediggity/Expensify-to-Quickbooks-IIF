@@ -92,7 +92,7 @@ const SPLIT_TARGET_CLASSES = [
   "Rentals:Pomerado Unit 215",
 ];
 
-function splitIntoThirds(totalPositiveDollars) {
+export function splitIntoThirds(totalPositiveDollars) {
   // Deterministic cent-splitting.
   // Example: 100.00 -> 33.34,33.33,33.33
   const totalCents = Math.round(Number(totalPositiveDollars) * 100);
