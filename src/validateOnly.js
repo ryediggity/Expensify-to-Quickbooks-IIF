@@ -1,9 +1,9 @@
 // src/validateOnly.js
 import fs from "node:fs";
 import path from "node:path";
-import { parseCsv } from "./csv.js";
 import { validateRow } from "./validateRow.js";
 import { loadVendorAliasIndex } from "./vendorAliasIndex.js";
+import { readZohoExportToCanonical, zohoExpenseToPipelineRow } from "./zoho/readZohoExport.js";
 
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
@@ -39,7 +39,7 @@ const ROOT = process.cwd();
 
 // ---- Input folder: process all CSVs found here
 const INPUT_DIR =
-  "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\waiting to be processed";
+  "G:\\My Drive\\stuff to work on\\biz\\Zoho\\exported expense reports\\waiting to be processed";
 
 if (!fs.existsSync(INPUT_DIR)) {
   console.error(`Input directory not found:\n${INPUT_DIR}`);
@@ -92,30 +92,15 @@ const allIssues = [];
 let rowsSeen = 0;
 
 for (const file of files) {
-  const text = fs.readFileSync(file, "utf8");
-  const { headers, records } = parseCsv(text);
-
-  // Header sanity check (ensures it's the expected Expensify export)
-  const requiredHeaders = [
-    "Date",
-    "Merchant",
-    "Description",
-    "Category",
-    "Amount",
-    "Tag",
-    "Receipt URL",
-  ];
-
-  const missingHeaders = requiredHeaders.filter(h => !headers.includes(h));
-  if (missingHeaders.length) {
-    console.error(`\nERROR: ${path.basename(file)} is missing required headers: ${missingHeaders.join(", ")}`);
-    console.error(`Found headers: ${headers.join(" | ")}`);
-    process.exit(1);
+  const { expenses, skippedExported } = readZohoExportToCanonical(file, { skipExported: true });
+  if (skippedExported) {
+    console.log(`Skipped Exported rows in ${path.basename(file)}: ${skippedExported}`);
   }
 
-  records.forEach((row, idx) => {
+  expenses.forEach((exp) => {
     rowsSeen++;
-    const rowNum = idx + 2; // header row is 1
+    const rowNum = exp._row;
+    const row = zohoExpenseToPipelineRow(exp);
     const { issues } = validateRow({ row, rowNum, refs, maps, policy, aliasIndex });
     issues.forEach(it => allIssues.push({ file: path.basename(file), ...it }));
   });

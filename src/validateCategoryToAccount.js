@@ -45,6 +45,13 @@ export function resolveQbAccountForCategory(category) {
   const cat = norm(category);
   const catKey = key(cat);
 
+  // Zoho categories are imported from QuickBooks accounts and match QB names exactly.
+  // If the category already exists in the Chart of Accounts, accept it directly
+  // (no mapping rules required).
+  if (coaNames.has(catKey)) {
+    return cat;
+  }
+
   // 1) Denylist → ERROR
   if (denySet.has(catKey)) {
     const msg =

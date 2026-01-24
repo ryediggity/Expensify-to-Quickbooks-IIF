@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { parse } from "csv-parse/sync";
+import { parseCsv } from "../csv.js";
 
 const REQUIRED_HEADERS = [
   "Expense ID",
@@ -44,20 +44,12 @@ export function readZohoExportToCanonical(csvPath, opts = {}) {
   const skipExported = opts.skipExported ?? true;
 
   const input = fs.readFileSync(csvPath, "utf8");
-  const rows = parse(input, {
-    columns: true,
-    skip_empty_lines: true,
-    relax_quotes: true,
-    relax_column_count: true,
-    bom: true,
-  });
-
-  const headers = rows.length ? Object.keys(rows[0]) : [];
+  const { headers, records } = parseCsv(input);
   assertZohoHeaders(headers);
 
   let skippedExported = 0;
 
-  const expenses = rows
+  const expenses = records
     .map((r, idx) => {
       const qb_status = t(r["Expense.CF.QB Status"]);
 
@@ -87,4 +79,40 @@ export function readZohoExportToCanonical(csvPath, opts = {}) {
     .filter(Boolean);
 
   return { expenses, skippedExported };
+}
+
+// ---------------- Adapter ----------------
+// Downstream code (validateRow + IIF generator) currently expects an
+// "Expenses Basic"-shaped row with Expensify-style headers.
+//
+// To keep downstream behavior unchanged while removing Expensify as an input
+// source, we adapt a canonical Zoho expense into that row shape.
+//
+// Columns produced:
+//   Date, Merchant, Description, Category, Amount, Tag, Receipt URL
+//
+// Tag format remains: PaymentMethod:Class:Customer
+// Escaped colons (\:) are preserved inside tokens.
+export function zohoExpenseToPipelineRow(exp) {
+  const escapeColons = (s) => String(s ?? "").replace(/:/g, "\\:");
+
+  const payment = escapeColons(exp.payment_method);
+  const klass = escapeColons(exp.class);
+  const cust = escapeColons(exp.customer_job);
+
+  const tag = [payment, klass, cust].join(":");
+
+  // validateRow() appends memo suffix when Receipt URL contains transactionID=####
+  // We synthesize a lightweight value that preserves that behavior.
+  const receiptUrl = exp.source_id ? `transactionID=${exp.source_id}` : "";
+
+  return {
+    "Date": exp.date,
+    "Merchant": exp.merchant,
+    "Description": exp.memo,
+    "Category": exp.qb_account,
+    "Amount": exp.amount,
+    "Tag": tag,
+    "Receipt URL": receiptUrl,
+  };
 }

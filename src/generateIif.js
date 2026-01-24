@@ -1,9 +1,9 @@
 // src/generateIif.js
 import fs from "node:fs";
 import path from "node:path";
-import { parseCsv } from "./csv.js";
 import { validateRow } from "./validateRow.js";
 import { loadVendorAliasIndex } from "./vendorAliasIndex.js";
+import { readZohoExportToCanonical, zohoExpenseToPipelineRow } from "./zoho/readZohoExport.js";
 
 // ---- IIF output filename formatting (minimal patch) ----
 function getArgValue(flag) {
@@ -121,11 +121,11 @@ const ROOT = process.cwd();
 
 // Folder scanned for all CSVs to process
 const INPUT_DIR =
-  "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\waiting to be processed";
+  "G:\\My Drive\\stuff to work on\\biz\\Zoho\\exported expense reports\\waiting to be processed";
 
 // Folder where processed CSVs are automatically moved to upon successful IIF creation.
 const PROCESSED_DIR =
-  "G:\\My Drive\\stuff to work on\\biz\\Expensify\\exported expenses (from Expensify)\\processing complete";
+  "G:\\My Drive\\stuff to work on\\biz\\Zoho\\exported expense reports\\processing complete";
 
 if (!fs.existsSync(INPUT_DIR)) {
   console.error(`Input directory not found:\n${INPUT_DIR}`);
@@ -189,33 +189,15 @@ for (const file of csvFiles) {
   const baseName = path.basename(file);
   console.log(`Now processing: ${baseName}`);
 
-  const text = fs.readFileSync(file, "utf8");
-  const { headers, records } = parseCsv(text);
-
-  // Basic export required headers (Receipt URL column must exist, but can be blank)
-  const requiredHeaders = [
-    "Date",
-    "Merchant",
-    "Description",
-    "Category",
-    "Amount",
-    "Tag",
-    "Receipt URL",
-  ];
-  const missingHeaders = requiredHeaders.filter((h) => !headers.includes(h));
-  if (missingHeaders.length) {
-    console.error(
-      `\nERROR: ${path.basename(file)} is missing required headers: ${missingHeaders.join(
-        ", "
-      )}`
-    );
-    console.error(`Found headers: ${headers.join(" | ")}`);
-    process.exit(1);
+  const { expenses, skippedExported } = readZohoExportToCanonical(file, { skipExported: true });
+  if (skippedExported) {
+    console.log(`  Skipped Exported rows: ${skippedExported}`);
   }
 
-  records.forEach((row, idx) => {
+  expenses.forEach((exp) => {
     rowsSeen++;
-    const rowNum = idx + 2;
+    const rowNum = exp._row;
+    const row = zohoExpenseToPipelineRow(exp);
 
     const out = validateRow({ row, rowNum, refs, maps, policy, aliasIndex });
     out.issues.forEach((it) =>
@@ -312,7 +294,7 @@ const labelArg = getArgValue("--label"); // optional
 const label = slugifyLabel(labelArg);
 const stamp = formatStampPT(new Date());
 
-const outName = `expensify-${stamp}-${label}.iif`;
+const outName = `zoho-${stamp}-${label}.iif`;
 const outPath = path.join(OUT_DIR, outName);
 fs.writeFileSync(outPath, lines.join("\n") + "\n", "utf8");
 
@@ -352,6 +334,7 @@ if (moveFailures.length) {
 }
 
 // exit message
-console.log(`\nIIF successfully generated: ${outPath}\n`);
+console.log(`\nIIF successfully generated: ${outPath}`);
+console.log(`\nRemember to update these expenses in Zoho as QB Status -> Exported.\n`);
 process.exit(0);
 
