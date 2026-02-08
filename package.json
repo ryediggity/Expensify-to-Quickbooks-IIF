@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test tests/**/*.test.js",
+    "test": "node --test --experimental-test-globbing tests/",
     "test:watch": "node --test --watch tests/**/*.test.js",
     "validate": "node src/validateOnly.js",
     "generate:iif": "node src/generateIif.js"
