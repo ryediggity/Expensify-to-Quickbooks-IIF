@@ -1,6 +1,7 @@
 // src/generateIif.js
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { validateRow } from "./validateRow.js";
 import { loadVendorAliasIndex } from "./vendorAliasIndex.js";
 import { readZohoExportToCanonical, zohoExpenseToPipelineRow } from "./zoho/readZohoExport.js";
@@ -95,9 +96,9 @@ const SPLIT_TARGET_CLASSES = [
 export function splitIntoThirds(totalPositiveDollars) {
   // Deterministic cent-splitting.
   // Example: 100.00 -> 33.34,33.33,33.33
-  const totalCents = Math.round(Number(totalPositiveDollars) * 100);
+  // Handles negative amounts by taking absolute value
+  const totalCents = Math.abs(Math.round(Number(totalPositiveDollars) * 100));
   if (!Number.isFinite(totalCents)) throw new Error(`Invalid split amount: ${totalPositiveDollars}`);
-  if (totalCents < 0) throw new Error(`Split amount must be positive: ${totalPositiveDollars}`);
 
   const base = Math.floor(totalCents / 3);
   let rem = totalCents % 3;
@@ -116,6 +117,10 @@ function timestampLocal() {
     d.getHours()
   )}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
 }
+
+// Only run main code if this file is executed directly (not imported)
+const __filename = fileURLToPath(import.meta.url);
+if (process.argv[1] === __filename) {
 
 const ROOT = process.cwd();
 
@@ -338,3 +343,4 @@ console.log(`\nIIF successfully generated: ${outPath}`);
 console.log(`\nRemember to update these expenses in Zoho as QB Status -> Exported.\n`);
 process.exit(0);
 
+} // End of main execution block
