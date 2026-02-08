@@ -1,4 +1,4 @@
-// src/generateIif.js (note)
+// src/generateIif.js
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
