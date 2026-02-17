@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 Expensify_to_QB_IIF_Runbook.docx
 .claude/
+config/paths.local.json

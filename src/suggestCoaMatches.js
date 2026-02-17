@@ -1,33 +1,33 @@
-import fs from "fs";
-import path from "path";
+import fs from 'fs';
+import path from 'path';
 
-const COA_PATH = path.join("output", "logs", "coa.json");
+const COA_PATH = path.join('output', 'logs', 'coa.json');
 
 // The mismatches we already detected
 const missing = [
-  "Advertising",
-  "Benefits",
-  "Car",
-  "Equipment",
-  "Fees",
-  "Home Office",
-  "Interest",
-  "Labor",
-  "Maintenance",
-  "Materials",
-  "Meals and Entertainment",
-  "Other",
-  "Professional Services",
-  "Taxes",
-  "Travel"
+  'Advertising',
+  'Benefits',
+  'Car',
+  'Equipment',
+  'Fees',
+  'Home Office',
+  'Interest',
+  'Labor',
+  'Maintenance',
+  'Materials',
+  'Meals and Entertainment',
+  'Other',
+  'Professional Services',
+  'Taxes',
+  'Travel',
 ];
 
 function readJson(p) {
-  return JSON.parse(fs.readFileSync(p, "utf8"));
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
 function norm(s) {
-  return (s ?? "").toString().trim();
+  return (s ?? '').toString().trim();
 }
 
 function key(s) {
@@ -56,8 +56,8 @@ function score(target, candidate) {
 const coa = readJson(COA_PATH);
 const coaNames = coa.map(a => norm(a.name)).filter(Boolean);
 
-console.log("COA MATCH SUGGESTIONS");
-console.log("---------------------");
+console.log('COA MATCH SUGGESTIONS');
+console.log('---------------------');
 
 for (const m of missing) {
   const ranked = coaNames

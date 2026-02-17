@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy this file to paths.local.json and fill in the correct paths for your machine.",
+  "zohoInputDir":    "G:\\My Drive\\...\\Zoho\\exported expense reports\\waiting to be processed",
+  "zohoProcessedDir":"G:\\My Drive\\...\\Zoho\\exported expense reports\\processing complete",
+  "coaIif":         "G:\\My Drive\\...\\QB_IIF_Converter\\dictionaries\\chart of accounts <date>.iif",
+  "vendorsIif":     "G:\\My Drive\\...\\QB_IIF_Converter\\dictionaries\\vendors list <date>.iif",
+  "classesIif":     "G:\\My Drive\\...\\QB_IIF_Converter\\dictionaries\\class list <date>.iif"
+}

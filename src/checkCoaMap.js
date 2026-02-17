@@ -1,15 +1,15 @@
-import fs from "fs";
-import path from "path";
+import fs from 'fs';
+import path from 'path';
 
-const COA_PATH = path.join("output", "logs", "coa.json");
-const MAP_PATH = path.join("config", "accountMap.json");
+const COA_PATH = path.join('output', 'logs', 'coa.json');
+const MAP_PATH = path.join('config', 'accountMap.json');
 
 function readJson(p) {
-  return JSON.parse(fs.readFileSync(p, "utf8"));
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
 function norm(s) {
-  return (s ?? "").toString().trim();
+  return (s ?? '').toString().trim();
 }
 
 function normKey(s) {
@@ -58,11 +58,11 @@ for (const [idx, rule] of map.rules.entries()) {
 }
 
 // Print results
-console.log("COA CHECK RESULTS");
-console.log("-----------------");
+console.log('COA CHECK RESULTS');
+console.log('-----------------');
 console.log(`COA accounts loaded: ${coa.length}`);
 console.log(`Mapping rules found: ${map.rules.length}`);
-console.log("");
+console.log('');
 
 if (badRules.length) {
   console.log(`❌ Bad rules (missing match.category or qbAccount): ${badRules.length}`);
@@ -70,13 +70,13 @@ if (badRules.length) {
     console.log(`  - rule[${r.idx}] = ${JSON.stringify(r.rule)}`);
   }
   if (badRules.length > 20) console.log(`  ...and ${badRules.length - 20} more`);
-  console.log("");
+  console.log('');
 }
 
 if (dupCategories.size) {
   console.log(`⚠️ Duplicate categories in rules: ${dupCategories.size}`);
   for (const c of [...dupCategories].sort()) console.log(`  - ${c}`);
-  console.log("");
+  console.log('');
 }
 
 if (missingAccounts.size) {
@@ -86,10 +86,10 @@ if (missingAccounts.size) {
     for (const c of cats.slice(0, 15)) console.log(`    - used by category: ${c}`);
     if (cats.length > 15) console.log(`    ...and ${cats.length - 15} more categories`);
   }
-  console.log("");
-  console.log("Fix: update qbAccount values in config/accountMap.json to EXACT names from coa.json.");
+  console.log('');
+  console.log('Fix: update qbAccount values in config/accountMap.json to EXACT names from coa.json.');
   process.exit(2);
 }
 
-console.log("✅ All qbAccount names in accountMap.json exist in coa.json");
+console.log('✅ All qbAccount names in accountMap.json exist in coa.json');
 process.exit(0);

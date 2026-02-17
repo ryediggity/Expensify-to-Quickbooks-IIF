@@ -9,90 +9,90 @@
 // - Category -> QB account via resolveQbAccountForCategory()
 // - Vendor must resolve to existing QB vendor via alias/normalization rules
 
-import { resolveQbAccountForCategory } from "./validateCategoryToAccount.js";
-import { parseTag } from "./parseTag.js";
-import { resolveVendor } from "./vendorResolve.js";
+import { resolveQbAccountForCategory } from './validateCategoryToAccount.js';
+import { parseTag } from './parseTag.js';
+import { resolveVendor } from './vendorResolve.js';
 
 // ---- Phase 6.5: hard-coded split directive class (NOT a real QB class)
 // User selects this as the Expensify Class (via Tag parsing). We normalize it to a
 // sentinel token so validation can pass without polluting classMap.json.
-const SPLIT_SRC_CLASS = "Rentals:Split to Rentals";
-const SPLIT_SENTINEL_CLASS = "__SPLIT_TO_RENTALS__";
+const SPLIT_SRC_CLASS = 'Rentals:Split to Rentals';
+const SPLIT_SENTINEL_CLASS = '__SPLIT_TO_RENTALS__';
 const SPLIT_TARGET_CLASSES = [
   // NOTE: These must match the *exact* class names from classes.json (case + punctuation).
-  "Rentals:Paseo Lucido",
-  "Rentals:Pomerado Unit 123",
-  "Rentals:Pomerado Unit 215",
+  'Rentals:Paseo Lucido',
+  'Rentals:Pomerado Unit 123',
+  'Rentals:Pomerado Unit 215',
 ];
 
 export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
   const issues = [];
 
   // ---- Expenses Basic column mapping
-  const dateRaw = row["Date"];
-  const merchantRaw = row["Merchant"];
-  const memoBase = row["Description"];
-  const category = row["Category"];
-  const amountRaw = row["Amount"];
-  const tagRaw = row["Tag"];
-  const receiptUrl = row["Receipt URL"];
+  const dateRaw = row['Date'];
+  const merchantRaw = row['Merchant'];
+  const memoBase = row['Description'];
+  const category = row['Category'];
+  const amountRaw = row['Amount'];
+  const tagRaw = row['Tag'];
+  const receiptUrl = row['Receipt URL'];
 
   // ---- Required fields
-  if (!dateRaw) issues.push({ level: "ERROR", rowNum, message: "Missing Date" });
-  if (!merchantRaw) issues.push({ level: "ERROR", rowNum, message: "Missing Merchant" });
-  if (!category) issues.push({ level: "ERROR", rowNum, message: "Missing Category" });
-  if (!amountRaw) issues.push({ level: "ERROR", rowNum, message: "Missing Amount" });
+  if (!dateRaw) issues.push({ level: 'ERROR', rowNum, message: 'Missing Date' });
+  if (!merchantRaw) issues.push({ level: 'ERROR', rowNum, message: 'Missing Merchant' });
+  if (!category) issues.push({ level: 'ERROR', rowNum, message: 'Missing Category' });
+  if (!amountRaw) issues.push({ level: 'ERROR', rowNum, message: 'Missing Amount' });
 
   // ---- Receipt URL is OPTIONAL (warn only)
-  let expensifyId = "";
+  let expensifyId = '';
 
-  if (receiptUrl && String(receiptUrl).trim() !== "") {
+  if (receiptUrl && String(receiptUrl).trim() !== '') {
     expensifyId = extractExpensifyId(receiptUrl);
     if (!expensifyId) {
       issues.push({
-        level: "WARNING",
+        level: 'WARNING',
         rowNum,
-        message: "Receipt URL present but no transactionID found",
+        message: 'Receipt URL present but no transactionID found',
       });
     }
   } else {
     issues.push({
-      level: "WARNING",
+      level: 'WARNING',
       rowNum,
-      message: "Receipt URL missing (no receipt attached)",
+      message: 'Receipt URL missing (no receipt attached)',
     });
   }
 
   // ---- Normalize date + amount
   const date = normalizeDate(dateRaw);
-  if (!date) issues.push({ level: "ERROR", rowNum, message: `Invalid Date "${dateRaw}"` });
+  if (!date) issues.push({ level: 'ERROR', rowNum, message: `Invalid Date "${dateRaw}"` });
 
   const amount = normalizeMoney(amountRaw);
-  if (amount === null) issues.push({ level: "ERROR", rowNum, message: `Invalid Amount "${amountRaw}"` });
+  if (amount === null) issues.push({ level: 'ERROR', rowNum, message: `Invalid Amount "${amountRaw}"` });
 
   // ---- Tag is REQUIRED for posting intent
-  if (!tagRaw || String(tagRaw).trim() === "") {
+  if (!tagRaw || String(tagRaw).trim() === '') {
     issues.push({
-      level: "ERROR",
+      level: 'ERROR',
       rowNum,
-      message: "Missing Tag (expected PaymentMethod:Class:Customer)",
+      message: 'Missing Tag (expected PaymentMethod:Class:Customer)',
     });
   }
 
   // Parse Tag only if present
-  let paymentMethod = "";
-  let qbClassRaw = "";
-  let customerJob = "";
+  let paymentMethod = '';
+  let qbClassRaw = '';
+  let customerJob = '';
 
-  if (tagRaw && String(tagRaw).trim() !== "") {
+  if (tagRaw && String(tagRaw).trim() !== '') {
     const parsed = parseTag(tagRaw);
     paymentMethod = parsed.paymentMethod;
     qbClassRaw = parsed.qbClassRaw;
     customerJob = parsed.customerJob;
 
-    if (!paymentMethod) issues.push({ level: "ERROR", rowNum, message: `Tag missing PaymentMethod: "${tagRaw}"` });
-    if (!qbClassRaw) issues.push({ level: "ERROR", rowNum, message: `Tag missing Class: "${tagRaw}"` });
-    if (!customerJob) issues.push({ level: "WARNING", rowNum, message: `Tag missing Customer:Job: "${tagRaw}"` });
+    if (!paymentMethod) issues.push({ level: 'ERROR', rowNum, message: `Tag missing PaymentMethod: "${tagRaw}"` });
+    if (!qbClassRaw) issues.push({ level: 'ERROR', rowNum, message: `Tag missing Class: "${tagRaw}"` });
+    if (!customerJob) issues.push({ level: 'WARNING', rowNum, message: `Tag missing Customer:Job: "${tagRaw}"` });
   }
 
   // ---- Posting policy (Payment Method → TRNSTYPE + source account)
@@ -101,21 +101,21 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
     posting = policy.paymentMethodToTxn?.[paymentMethod] ?? null;
     if (!posting) {
       issues.push({
-        level: "ERROR",
+        level: 'ERROR',
         rowNum,
         message: `Unknown payment method "${paymentMethod}" (not in postingPolicy.json)`,
       });
     } else {
-      if (posting.trnsType !== "CHECK" && posting.trnsType !== "CREDIT CARD") {
+      if (posting.trnsType !== 'CHECK' && posting.trnsType !== 'CREDIT CARD') {
         issues.push({
-          level: "ERROR",
+          level: 'ERROR',
           rowNum,
           message: `Invalid TRNSTYPE "${posting.trnsType}" for "${paymentMethod}"`,
         });
       }
       if (!posting.sourceAccount) {
         issues.push({
-          level: "ERROR",
+          level: 'ERROR',
           rowNum,
           message: `Missing sourceAccount for "${paymentMethod}" in postingPolicy.json`,
         });
@@ -126,7 +126,7 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
   // ---- Class allowlist enforcement (Class from Tag -> classMap -> QB classes)
   // Special-case Phase 6.5: "Rentals:Split to Rentals" is a directive, not a real QB class.
   // We normalize it to a sentinel class token so downstream IIF generation can fan it out.
-  let mappedClass = "";
+  let mappedClass = '';
 
   if (qbClassRaw) {
     if (qbClassRaw === SPLIT_SRC_CLASS) {
@@ -136,7 +136,7 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
       for (const c of SPLIT_TARGET_CLASSES) {
         if (!refs.classesSet.has(c)) {
           issues.push({
-            level: "ERROR",
+            level: 'ERROR',
             rowNum,
             message: `Split-to-rentals target class "${c}" not found in QuickBooks classes.json`,
           });
@@ -146,7 +146,7 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
       // 1) Allowlist check
       if (!maps.classMap.allowed.includes(qbClassRaw)) {
         issues.push({
-          level: "ERROR",
+          level: 'ERROR',
           rowNum,
           message: `Class "${qbClassRaw}" not allowed (not in classMap.json)`,
         });
@@ -157,7 +157,7 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
         // 3) Final QB existence check
         if (!refs.classesSet.has(mappedClass)) {
           issues.push({
-            level: "ERROR",
+            level: 'ERROR',
             rowNum,
             message: `Mapped class "${mappedClass}" not found in QuickBooks classes.json`,
           });
@@ -167,41 +167,41 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
   }
 
   // ---- Category → QuickBooks Account (positional args)
-  let expenseAccount = "";
+  let expenseAccount = '';
   try {
     const result = resolveQbAccountForCategory(category, maps.accountMap, maps.denylist);
 
     // Resolver may return a string or an object.
-    if (typeof result === "string") {
+    if (typeof result === 'string') {
       expenseAccount = result;
     } else {
-      expenseAccount = result.accountName ?? result.account ?? result.qbAccount ?? "";
-      const level = result.level ?? result.status ?? (result.warning ? "WARNING" : "OK");
-      const message = result.message ?? result.reason ?? "";
-      if (level === "WARNING" && message) issues.push({ level: "WARNING", rowNum, message });
+      expenseAccount = result.accountName ?? result.account ?? result.qbAccount ?? '';
+      const level = result.level ?? result.status ?? (result.warning ? 'WARNING' : 'OK');
+      const message = result.message ?? result.reason ?? '';
+      if (level === 'WARNING' && message) issues.push({ level: 'WARNING', rowNum, message });
     }
 
     if (!expenseAccount) {
-      issues.push({ level: "ERROR", rowNum, message: `No account resolved for category "${category}"` });
+      issues.push({ level: 'ERROR', rowNum, message: `No account resolved for category "${category}"` });
     }
   } catch (e) {
-    issues.push({ level: "ERROR", rowNum, message: e.message || String(e) });
+    issues.push({ level: 'ERROR', rowNum, message: e.message || String(e) });
   }
 
   // ---- Vendor resolution (exact → alias → normalized)
   const vendorResult = resolveVendor(merchantRaw, refs.vendorsSet, aliasIndex);
-  if (vendorResult.level === "ERROR") issues.push({ level: "ERROR", rowNum, message: vendorResult.message });
-  if (vendorResult.level === "WARNING") issues.push({ level: "WARNING", rowNum, message: vendorResult.message });
+  if (vendorResult.level === 'ERROR') issues.push({ level: 'ERROR', rowNum, message: vendorResult.message });
+  if (vendorResult.level === 'WARNING') issues.push({ level: 'WARNING', rowNum, message: vendorResult.message });
 
-  const vendor = vendorResult.qbVendor || "";
+  const vendor = vendorResult.qbVendor || '';
 
   // ---- Memo: append "| EXP|<id>" only if we have an id
   const memo = expensifyId
-    ? buildMemo(memoBase, "| EXP|", expensifyId)
-    : String(memoBase ?? "").trim();
+    ? buildMemo(memoBase, '| EXP|', expensifyId)
+    : String(memoBase ?? '').trim();
 
   // ---- Stop if any ERRORs
-  if (issues.some(i => i.level === "ERROR")) {
+  if (issues.some(i => i.level === 'ERROR')) {
     return { issues, normalized: null };
   }
 
@@ -215,7 +215,7 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
       sourceAccount: posting.sourceAccount,
       vendor,                       // TRNS NAME
       expenseAccount,               // SPL ACCNT
-      customerJob: customerJob || "", // SPL NAME
+      customerJob: customerJob || '', // SPL NAME
       qbClass: mappedClass,         // SPL CLASS
       memo,
       trnsAmount: -Math.abs(amount), // TRNS negative
@@ -227,15 +227,15 @@ export function validateRow({ row, rowNum, refs, maps, policy, aliasIndex }) {
 // ---------------- Helpers ----------------
 
 function extractExpensifyId(receiptUrl) {
-  const s = String(receiptUrl ?? "").trim();
-  if (!s) return "";
+  const s = String(receiptUrl ?? '').trim();
+  if (!s) return '';
 
   const m = s.match(/transactionID=(\d+)/);
-  return m ? m[1] : "";
+  return m ? m[1] : '';
 }
 
 function normalizeMoney(v) {
-  const s = String(v ?? "").replace(/[$,]/g, "").trim();
+  const s = String(v ?? '').replace(/[$,]/g, '').trim();
   if (!s) return null;
   const n = Number(s);
   if (!Number.isFinite(n)) return null;
@@ -244,19 +244,19 @@ function normalizeMoney(v) {
 
 // Accepts YYYY-MM-DD or MM/DD/YYYY → MM/DD/YYYY
 function normalizeDate(v) {
-  const s = String(v ?? "").trim();
+  const s = String(v ?? '').trim();
 
   const m1 = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (m1) return `${m1[2]}/${m1[3]}/${m1[1]}`;
 
   const m2 = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (m2) return `${m2[1].padStart(2, "0")}/${m2[2].padStart(2, "0")}/${m2[3]}`;
+  if (m2) return `${m2[1].padStart(2, '0')}/${m2[2].padStart(2, '0')}/${m2[3]}`;
 
   return null;
 }
 
 function buildMemo(base, prefix, id) {
-  const b = String(base ?? "").trim();
+  const b = String(base ?? '').trim();
   const suffix = `${prefix}${id}`;
   if (!id) return b;
   if (b.endsWith(suffix)) return b;

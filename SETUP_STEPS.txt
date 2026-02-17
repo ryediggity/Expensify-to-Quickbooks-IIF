@@ -1,0 +1,74 @@
+QB_IIF_CONVERTER SETUP CHECKLIST
+=================================
+Run these steps after closing VS Code.
+Current project path: G:\My Drive\stuff to work on\biz\Expensify\JavaScript Code
+
+
+PART 1 - MANUAL STEPS (do in order)
+-------------------------------------
+
+[ ] 1. Close VS Code completely.
+
+[ ] 2. In File Explorer, rename this folder:
+        FROM: G:\My Drive\stuff to work on\biz\Expensify
+        TO:   G:\My Drive\stuff to work on\biz\QB_IIF_Converter
+
+[ ] 3. Open Command Prompt AS ADMINISTRATOR.
+        (Search "cmd" in Start Menu, right-click -> Run as administrator)
+
+[ ] 4. Run these commands one at a time:
+
+        mkdir C:\dev\QB_IIF_Converter
+
+        rmdir /s /q "G:\My Drive\stuff to work on\biz\QB_IIF_Converter\JavaScript Code\node_modules"
+
+        mklink /J "G:\My Drive\stuff to work on\biz\QB_IIF_Converter\JavaScript Code\node_modules" "C:\dev\QB_IIF_Converter\node_modules"
+
+        (mklink /J creates a junction - a pointer so npm installs to C: instead of Google Drive)
+
+[ ] 5. Still in Command Prompt, run:
+
+        cd "G:\My Drive\stuff to work on\biz\QB_IIF_Converter\JavaScript Code"
+        npm install
+
+        Should complete with no EBADF errors.
+        node_modules will be at C:\dev\QB_IIF_Converter\node_modules
+
+[ ] 6. Reopen VS Code at the NEW folder:
+        G:\My Drive\stuff to work on\biz\QB_IIF_Converter\JavaScript Code
+
+
+PART 2 - VERIFY EVERYTHING WORKS (run in VS Code terminal)
+-------------------------------------------------------------
+
+[ ] 7. Check tests still pass:
+        npm test
+
+[ ] 8. Check lint passes:
+        npm run lint
+
+[ ] 9. Rebuild QB reference files from IIF dictionaries:
+        node src/buildRefCoa.js
+        node src/buildRefVendors.js
+        node src/buildRefClasses.js
+
+        Each should print "Wrote N items -> src/QB reference files/..."
+        If any fail with "Cannot find paths.local.json" -> check config/paths.local.json exists.
+
+[ ] 10. Test the validate script:
+        npm run validate
+
+[ ] 11. Confirm paths.local.json is NOT tracked by git (should not appear):
+        git status
+
+[ ] 12. Check node_modules is on C: drive (not Google Drive):
+        dir C:\dev\QB_IIF_Converter\node_modules
+
+
+NOTES
+-----
+- config/paths.local.json holds all machine-specific folder paths. Edit it if paths change.
+- config/paths.example.json is the committed template showing what keys are required.
+- node_modules junction: Google Drive sees it as a folder shortcut but does NOT sync the contents.
+- If you ever need to reinstall packages: just run "npm install" again from the project folder.
+- The git branch for this work is: refactor/configurable-paths-and-folder-move

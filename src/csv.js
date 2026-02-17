@@ -2,13 +2,13 @@
 export function parseCsv(text) {
   const rows = [];
   let row = [];
-  let field = "";
+  let field = '';
   let i = 0;
   let inQuotes = false;
 
-  const pushField = () => { row.push(field); field = ""; };
+  const pushField = () => { row.push(field); field = ''; };
   const pushRow = () => {
-    if (row.length > 1 || (row.length === 1 && row[0] !== "")) rows.push(row);
+    if (row.length > 1 || (row.length === 1 && row[0] !== '')) rows.push(row);
     row = [];
   };
 
@@ -24,9 +24,9 @@ export function parseCsv(text) {
     }
 
     if (c === '"') { inQuotes = true; i++; continue; }
-    if (c === ",") { pushField(); i++; continue; }
-    if (c === "\n") { pushField(); pushRow(); i++; continue; }
-    if (c === "\r") { i++; continue; }
+    if (c === ',') { pushField(); i++; continue; }
+    if (c === '\n') { pushField(); pushRow(); i++; continue; }
+    if (c === '\r') { i++; continue; }
 
     field += c; i++;
   }
@@ -39,7 +39,7 @@ export function parseCsv(text) {
   const headers = rows[0].map(h => h.trim());
   const records = rows.slice(1).map(cols => {
     const obj = {};
-    for (let j = 0; j < headers.length; j++) obj[headers[j]] = (cols[j] ?? "").trim();
+    for (let j = 0; j < headers.length; j++) obj[headers[j]] = (cols[j] ?? '').trim();
     return obj;
   });
 
